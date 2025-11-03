@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Mortgage repayment calculator</title>
+ <link rel="stylesheet" href="/css/style.css">
+ l
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+<div class="calculator-container">
+  <div class="form-section">
+    <h1>Mortgage Calculator</h1>
+    <form id="mortgage-form">
+      <!-- Mortgage Amount -->
+      <label for="mortgage-amount">Mortgage Amount</label>
+      <input type="number" id="mortgage-amount" placeholder="€300,000" />
+      
+      <!-- Mortgage Term -->
+      <label for="mortgage-term">Mortgage Term</label>
+      <input type="number" id="mortgage-term" placeholder="25" /> years
+      
+      <!-- Interest Rate -->
+      <label for="interest-rate">Interest Rate</label>
+      <input type="number" id="interest-rate" placeholder="5.25" /> %
+      
+      <!-- Mortgage Type -->
+      <label>Mortgage Type</label>
+      <div class="radio-group">
+        <label for="repayment">
+          <input type="radio" id="repayment" name="mortgage-type" value="repayment" checked />
+          Repayment
+        </label>
+        <label for="interest-only">
+          <input type="radio" id="interest-only" name="mortgage-type" value="interest-only" />
+          Interest Only
+        </label>
+      </div>
+      
+      <button type="submit" id="calculate-btn">
+        Calculate Repayments
+      </button>
+    </form>
+  </div>
+  
+  <div class="results-section">
+    <h2>Your results</h2>
+    <p>Your results are shown below based on the information you provided. To adjust the results, edit the form and click "calculate repayments" again.</p>
+    
+    <div class="results-display">
+      <p>Your monthly repayments</p>
+      <div class="monthly-repayment">£1,797.74</div>
+      <p>Total you'll repay over the term</p>
+      <div class="total-repayment">£539,322.94</div>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('calculate-btn').addEventListener('click', () => {
+  const amount = parseFloat(document.getElementById('amount').value);
+  const term = parseFloat(document.getElementById('term').value);
+  const rate = parseFloat(document.getElementById('rate').value);
+  const type = document.querySelector('input[name="type"]:checked').value;
+  const resultText = document.getElementById('result-text');
+
+  if (!amount || !term || !rate) {
+    resultText.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  const monthlyRate = rate / 100 / 12;
+  const totalMonths = term * 12;
+  let monthlyPayment;
+
+  if (type === 'repayment') {
+    const factor = Math.pow(1 + monthlyRate, totalMonths);
+    monthlyPayment = (amount * monthlyRate * factor) / (factor - 1);
+  } else {
+    monthlyPayment = amount * monthlyRate;
+  }
+
+  resultText.textContent = Your monthly ${type === 'repayment' ? "repayment" : "interest"} payment is £${monthlyPayment.toFixed(2)}.;});
+
+document.getElementById('clear-btn').addEventListener('click', () => {
+  document.getElementById('mortgage-form').reset();
+  document.getElementById('result-text').textContent = "Complete the form and click 'calculate repayments' to see your result.";
+});
+
+</script>
+</body>
+</html>
